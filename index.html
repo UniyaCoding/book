@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Script - Buku Click</title>
+  <style>
+    body {
+      font-family: Consolas, monospace;
+      background-color: #1e1e1e;
+      color: #d4d4d4;
+      padding: 20px;
+    }
+    pre {
+      background-color: #252526;
+      padding: 15px;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    code {
+      color: #9cdcfe;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Roblox LocalScript – Buku Click System</h2>
+  <pre><code>
+local buku = script.Parent
+local clickDetector = buku:FindFirstChild("ClickDetector")
+
+local newBuku = game:GetService("ReplicatedStorage"):WaitForChild("Buku")
+
+local function MakeNewBuku()
+	if clickDetector then
+		clickDetector:Destroy()
+	end
+
+	wait(math.random(5, 10))
+
+	local clone = newBuku:Clone()
+	clone.Parent = workspace
+	clone.Position = buku.Position
+
+	buku:Destroy()
+end
+
+clickDetector.MouseClick:Connect(function(plr)
+	local stats = plr:FindFirstChild("leaderstats")
+	local statBuku = stats:FindFirstChild("Buku")
+
+	statBuku.Value += 1
+
+	-- sembunyikan semua bagian buku
+	for _, part in pairs(buku:GetDescendants()) do
+		if part:IsA("BasePart") then
+			part.Anchored = true
+			part.Transparency = 1
+			part.CanCollide = false
+		end
+	end
+
+	MakeNewBuku()
+end)
+  </code></pre>
+
+</body>
+</html>
